@@ -1,0 +1,159 @@
+# YouTube Downloader
+
+Application Windows avec interface graphique pour télécharger des vidéos depuis
+YouTube et les autres sites pris en charge par **yt-dlp**.
+
+L'application affiche les vidéos sous forme de médiathèque, télécharge une
+miniature avec chaque vidéo et permet de les ouvrir, les déplacer ou les
+supprimer facilement.
+
+## Fonctionnalités
+
+- Interface graphique moderne avec CustomTkinter
+- Téléchargement de vidéos à partir d'une URL
+- Choix de la qualité : meilleure qualité, 1080p, 720p ou 480p
+- Choix du dossier de destination
+- Barre de progression et messages d'état
+- Affichage des miniatures associées aux vidéos
+- Lecture des vidéos avec VLC
+- Exploration du dossier depuis l'Explorateur Windows
+- Suppression d'une vidéo et de sa miniature
+- Génération possible d'un exécutable Windows `.exe`
+
+## Prérequis
+
+- Windows
+- Python 3.10 ou plus récent
+- VLC Media Player pour la lecture des vidéos
+- [FFmpeg](https://ffmpeg.org/download.html) pour la fusion des flux vidéo et
+  audio ou certains formats de sortie
+
+Ajoutez Python et VLC à leurs emplacements habituels. Pour VLC, le programme
+cherche d'abord :
+
+```text
+C:\Program Files\VideoLAN\VLC\vlc.exe
+```
+
+Il utilise ensuite la commande `vlc` si VLC est accessible depuis le `PATH`.
+
+## Installation
+
+Depuis le dossier du projet, créez et activez un environnement virtuel :
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+Installez ensuite les dépendances :
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+## Utilisation
+
+Lancez l'application :
+
+```powershell
+python yt-dlp-ui.py
+```
+
+Au premier démarrage, les vidéos sont recherchées dans :
+
+```text
+%USERPROFILE%\Videos\yt-dlp
+```
+
+### Télécharger une vidéo
+
+1. Cliquez sur **+ Ajouter une vidéo**.
+2. Collez l'URL.
+3. Sélectionnez la qualité souhaitée.
+4. Vérifiez ou choisissez le dossier de destination.
+5. Cliquez sur **Lancer le téléchargement**.
+
+Les fichiers sont nommés avec le nom de l'uploader et le titre :
+
+```text
+Chaîne - Titre de la vidéo.mp4
+```
+
+Une miniature est également enregistrée lorsqu'elle est disponible.
+
+### Gérer la médiathèque
+
+- **Clic gauche** : ouvre la vidéo dans VLC.
+- **Clic droit** : ouvre le menu contextuel.
+- **Changer de dossier** : affiche les vidéos d'un autre répertoire.
+- **Ouvrir le répertoire** : ouvre le dossier dans l'Explorateur Windows.
+- **Supprimer** : supprime la vidéo et sa miniature du même nom.
+
+Les formats vidéo affichés sont `.mp4`, `.mkv`, `.webm`, `.avi` et `.mov`.
+
+## Construire l'exécutable Windows
+
+Sous Windows, utilisez le script fourni :
+
+```bat
+build.bat
+```
+
+Le script :
+
+1. Vérifie que Python est disponible.
+2. Met à niveau `pip`.
+3. Installe les dépendances de `requirements.txt`.
+4. Installe PyInstaller.
+5. Crée un exécutable autonome dans `dist\`.
+
+Le fichier généré sera :
+
+```text
+dist\Youtube Downloader.exe
+```
+
+## Structure du projet
+
+```text
+yt-dlp-ui.py          Interface graphique principale
+ytvideoDownloader.py   Téléchargeur en ligne de commande basé sur pytubefix
+requirements.txt       Dépendances de l'application graphique
+build.bat              Création de l'exécutable avec PyInstaller
+README                 Documentation du projet
+.gitignore             Exclusions Git des fichiers de build
+```
+
+> `ytvideoDownloader.py` est un script distinct utilisant `pytubefix`. Cette
+> dépendance n'est pas incluse dans `requirements.txt`.
+
+## Dépendances
+
+- [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) : interface
+  graphique
+- [Pillow](https://python-pillow.org/) : ouverture et affichage des miniatures
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) : téléchargement des médias
+
+## Dépannage
+
+### VLC ne s'ouvre pas
+
+Vérifiez que VLC est installé ou ajoutez son dossier à la variable `PATH`.
+
+### Aucun format vidéo n'est disponible
+
+Installez FFmpeg et vérifiez qu'il est disponible depuis le terminal :
+
+```powershell
+ffmpeg -version
+```
+
+### Une vidéo ne peut pas être téléchargée
+
+Mettez yt-dlp à jour :
+
+```powershell
+python -m pip install --upgrade yt-dlp
+```
